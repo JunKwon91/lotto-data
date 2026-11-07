@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-10-31T17:33:41.321Z",
-  "latestRound": 1248,
+  "updatedAt": "2026-11-07T17:58:38.314Z",
+  "latestRound": 1249,
   "data": [
     {
       "drawNo": 1,
@@ -58653,6 +58653,54 @@
       "firstWinMethod": {
         "auto": 13,
         "manual": 2,
+        "semiAuto": 0
+      }
+    },
+    {
+      "drawNo": 1249,
+      "date": "2026-11-07",
+      "numbers": [
+        2,
+        11,
+        16,
+        25,
+        34,
+        35
+      ],
+      "bonusNo": 14,
+      "prizes": [
+        {
+          "rank": 1,
+          "winners": 14,
+          "prizePerWinner": 2025045509
+        },
+        {
+          "rank": 2,
+          "winners": 93,
+          "prizePerWinner": 50807594
+        },
+        {
+          "rank": 3,
+          "winners": 3550,
+          "prizePerWinner": 1331016
+        },
+        {
+          "rank": 4,
+          "winners": 162101,
+          "prizePerWinner": 50000
+        },
+        {
+          "rank": 5,
+          "winners": 2634961,
+          "prizePerWinner": 5000
+        }
+      ],
+      "totalWinners": 2800719,
+      "totalPrize": 59080705168,
+      "totalSales": 118161409000,
+      "firstWinMethod": {
+        "auto": 7,
+        "manual": 7,
         "semiAuto": 0
       }
     }
