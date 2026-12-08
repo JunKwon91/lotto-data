@@ -2,7 +2,7 @@
 
 lotto-data 파이프라인(크롤링·정제·배포)의 주요 설계 결정을 기록한다. 각 ADR은 상황(Context) / 선택(Decision) / 포기한 옵션(Considered Alternatives) / 근거(Rationale) / 결과(Consequences) 구조를 따른다.
 
-이 저장소는 데이터 **생산자**다. 데이터를 **소비**하는 앱(LottoStats) 관점의 결정은 해당 저장소의 `docs/DECISIONS.md`에 있다(특히 앱 ADR-06이 본 저장소 ADR-01과 짝을 이룬다).
+이 저장소는 데이터 **생산자**다. 데이터를 **소비**하는 앱(LottoStats) 관점의 결정은 앱 저장소의 [DECISIONS.md](https://github.com/JunKwon91/lotto-stats/blob/main/DECISIONS.md)에 있다(특히 [앱 ADR-06](https://github.com/JunKwon91/lotto-stats/blob/main/DECISIONS.md#adr-06-백엔드-없이-github-raw-json을-데이터-소스로-사용)이 본 저장소 ADR-01과 짝을 이룬다).
 
 ---
 
@@ -76,7 +76,7 @@ lotto-data 파이프라인(크롤링·정제·배포)의 주요 설계 결정을
 - **선택**: **Playwright 헤드리스 Chromium**으로 실제 결과 페이지(`/lt645/result`)를 띄운 뒤, **그 페이지 컨텍스트 안에서 `fetch`**로 동일 origin API(`selectPstLt645InfoNew.do?srchLtEpsd=…`)를 호출해 JSON을 받는다.
 - **포기한 옵션**: axios+cheerio 유지(차단으로 동작 불가), 비공식 미러 API(안정성 의존), User-Agent만 위조한 직접 요청(엔드포인트가 origin·세션 검사로 차단).
 - **근거**: 새 엔드포인트는 동일 origin·브라우저 세션을 요구 → 실제 페이지 안의 fetch만 통과. 브라우저는 싱글톤으로 재사용해 오버헤드 최소화. 응답 필드(`tm1~6WnNo`/`bnsWnNo`/`ltRflYmd`)를 4필드 스키마로 정규화 + 범위(1–45)·형식 3중 검증.
-- **결과**: `scripts/crawl-dhlottery.js`가 `playwright` 의존(`cheerio`는 사실상 미사용). Actions가 매 실행마다 `playwright install --with-deps chromium` 수행(실행 시간 증가는 인지된 비용). **사이트 구조 재변경 시 이 ADR의 셀렉터·엔드포인트가 1차 점검 지점.**
+- **결과**: `scripts/crawl-dhlottery.js`가 `playwright` 의존. 쓰지 않게 된 `axios`·`cheerio`는 이후 의존성에서 제거했다. Actions가 매 실행마다 `playwright install --with-deps chromium` 수행(실행 시간 증가는 인지된 비용). **사이트 구조 재변경 시 이 ADR의 셀렉터·엔드포인트가 1차 점검 지점.**
 
 > **개정 (2026-07, ADR-15)**: 봇 방어가 번들 Chromium 연결을 차단하게 되어 실행 브라우저를 시스템 Chrome 채널(`channel: 'chrome'`)로 전환했다. 접근 방식(결과 페이지 진입 후 페이지 내 `fetch`)·엔드포인트·필드 정규화는 그대로이고, 실행 바이너리만 교체했다.
 
@@ -97,7 +97,7 @@ lotto-data 파이프라인(크롤링·정제·배포)의 주요 설계 결정을
 - **상황**: 그간 결정 근거가 커밋 메시지·README에 흩어져 있어, 사이트 리뉴얼 대응(ADR-07)·스키마 간소화(ADR-03) 같은 "왜"가 추적되지 않음.
 - **선택**: 형제 프로젝트(LottoStats 앱, rn-design-system 라이브러리)와 **동일한 ADR 방식**을 본 `DECISIONS.md`로 채택.
 - **포기한 옵션**: README에 결정 누적(레퍼런스와 의사결정 혼재), 커밋 메시지에만 의존(맥락 단편화).
-- **근거**: ADR은 "왜 이 선택을 했나"를 코드 변경과 무관하게 보존 → 무인 파이프라인이 깨졌을 때 1차 점검 지점과 설계 원칙을 즉시 참조 가능. 세 저장소가 같은 형식이라 모노레포 전반의 문서 일관성 확보.
+- **근거**: ADR은 "왜 이 선택을 했나"를 코드 변경과 무관하게 보존 → 무인 파이프라인이 깨졌을 때 1차 점검 지점과 설계 원칙을 즉시 참조 가능. 세 저장소가 같은 형식이라 프로젝트 전반의 문서 일관성 확보.
 - **결과**: README는 사용법·스키마 **레퍼런스**, `DECISIONS.md`는 **의사결정 기록**으로 역할 분리. 신규 결정은 모두 이 문서에 ADR로 추가한다.
 
 ---
@@ -118,7 +118,7 @@ lotto-data 파이프라인(크롤링·정제·배포)의 주요 설계 결정을
 - **선택**: `data[]` 각 회차에 **옵셔널 확장 필드**를 추가한다 — `prizes`(1~5등 각 `{ rank, winners, prizePerWinner }`), `totalWinners`(총 당첨자 수), `totalPrize`(총 당첨금액), `totalSales`(총 판매액), `firstWinMethod`(1등 유형별 게임수 `{ auto, manual, semiAuto }`). 원천은 기존과 같은 `selectPstLt645InfoNew.do` 응답의 그동안 버리던 필드다. 별도 엔드포인트 파일 분리(ADR-03이 제안했던 방식)는 **채택하지 않고 단일 파일에 통합**했다.
 - **포기한 옵션**: 4필드 유지(화면 요구 미충족), 상금만 별도 `prizes/{회차}.json`로 분리(ADR-03 제안 — 소비 측 fetch·캐시 복잡도 증가, 회차 상세는 항상 회차와 함께 필요).
 - **근거**: 확장 후에도 파일은 약 1MB 수준으로 앱이 1회 로드·캐시하는 구조에 무리가 없어(측정 근거), 분리로 얻을 이득보다 단일 계약의 단순함이 크다. 신규 필드를 **모두 옵셔널**로 둬, 백필 전 구 회차·구 캐시가 있어도 소비 측이 안전하게 undefined를 다룬다(생산·소비 동시 변경 부담 완화). 당첨번호·보너스·날짜 4필드는 형태·값 모두 불변으로 유지.
-- **결과**: 크롤러 파싱은 `parseExtended`(commit `392152f`)에서 단일 지점으로 확장, 전 회차 백필로 데이터 반영(commit `f376b6f`, 1~1230). 앱 `src/types/lotto.ts`도 옵셔널로 동기화(앱 레포). 개별 필드의 원천 품질 대응은 ADR-12·13·14, 백필 실행 방식은 ADR-16 참조. **소비 측(앱) 캐시 무효화는 의도적으로 보류**한다 — 앱 미출시·설치 사용자가 없어 무효화할 구 캐시가 존재하지 않기 때문. 앱 출시 또는 다음 스키마 변경 시점에 무효화 로직과 함께 도입하며, 그 결정은 앱 레포 `docs/DECISIONS.md`에 기록한다(빠뜨린 게 아니라 미룬 것).
+- **결과**: 크롤러 파싱은 `parseExtended`(commit `392152f`)에서 단일 지점으로 확장, 전 회차 백필로 데이터 반영(commit `f376b6f`, 1~1230). 앱 `src/types/lotto.ts`도 옵셔널로 동기화(앱 레포). 개별 필드의 원천 품질 대응은 ADR-12·13·14, 백필 실행 방식은 ADR-16 참조. **소비 측(앱) 캐시 무효화는 의도적으로 보류**한다 — 앱 미출시·설치 사용자가 없어 무효화할 구 캐시가 존재하지 않기 때문. 앱 출시 또는 다음 스키마 변경 시점에 무효화 로직과 함께 도입하며, 그 결정은 앱 저장소의 [DECISIONS.md](https://github.com/JunKwon91/lotto-stats/blob/main/DECISIONS.md)에 기록한다(빠뜨린 게 아니라 미룬 것).
 
 ---
 
