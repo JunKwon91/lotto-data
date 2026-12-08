@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-14T18:41:02.282Z",
-  "latestRound": 1250,
+  "updatedAt": "2026-12-08T11:57:36.546Z",
+  "latestRound": 1253,
   "data": [
     {
       "drawNo": 1,
@@ -58750,6 +58750,150 @@
         "auto": 9,
         "manual": 0,
         "semiAuto": 0
+      }
+    },
+    {
+      "drawNo": 1251,
+      "date": "2026-11-21",
+      "numbers": [
+        14,
+        18,
+        19,
+        29,
+        40,
+        45
+      ],
+      "bonusNo": 1,
+      "prizes": [
+        {
+          "rank": 1,
+          "winners": 14,
+          "prizePerWinner": 2068843286
+        },
+        {
+          "rank": 2,
+          "winners": 96,
+          "prizePerWinner": 50284386
+        },
+        {
+          "rank": 3,
+          "winners": 2851,
+          "prizePerWinner": 1693196
+        },
+        {
+          "rank": 4,
+          "winners": 146963,
+          "prizePerWinner": 50000
+        },
+        {
+          "rank": 5,
+          "winners": 2505977,
+          "prizePerWinner": 5000
+        }
+      ],
+      "totalWinners": 2655901,
+      "totalPrize": 58496443856,
+      "totalSales": 116992886000,
+      "firstWinMethod": {
+        "auto": 14,
+        "manual": 0,
+        "semiAuto": 0
+      }
+    },
+    {
+      "drawNo": 1252,
+      "date": "2026-11-28",
+      "numbers": [
+        9,
+        19,
+        23,
+        28,
+        33,
+        44
+      ],
+      "bonusNo": 43,
+      "prizes": [
+        {
+          "rank": 1,
+          "winners": 16,
+          "prizePerWinner": 1759099758
+        },
+        {
+          "rank": 2,
+          "winners": 84,
+          "prizePerWinner": 55844437
+        },
+        {
+          "rank": 3,
+          "winners": 3704,
+          "prizePerWinner": 1266451
+        },
+        {
+          "rank": 4,
+          "winners": 166907,
+          "prizePerWinner": 50000
+        },
+        {
+          "rank": 5,
+          "winners": 2692452,
+          "prizePerWinner": 5000
+        }
+      ],
+      "totalWinners": 2863163,
+      "totalPrize": 59335073340,
+      "totalSales": 118670143000,
+      "firstWinMethod": {
+        "auto": 7,
+        "manual": 8,
+        "semiAuto": 1
+      }
+    },
+    {
+      "drawNo": 1253,
+      "date": "2026-12-05",
+      "numbers": [
+        6,
+        12,
+        16,
+        20,
+        32,
+        41
+      ],
+      "bonusNo": 18,
+      "prizes": [
+        {
+          "rank": 1,
+          "winners": 16,
+          "prizePerWinner": 1681434985
+        },
+        {
+          "rank": 2,
+          "winners": 89,
+          "prizePerWinner": 50380075
+        },
+        {
+          "rank": 3,
+          "winners": 3799,
+          "prizePerWinner": 1180265
+        },
+        {
+          "rank": 4,
+          "winners": 167446,
+          "prizePerWinner": 50000
+        },
+        {
+          "rank": 5,
+          "winners": 2664568,
+          "prizePerWinner": 5000
+        }
+      ],
+      "totalWinners": 2835918,
+      "totalPrize": 57565753170,
+      "totalSales": 115131506000,
+      "firstWinMethod": {
+        "auto": 9,
+        "manual": 6,
+        "semiAuto": 1
       }
     }
   ]
